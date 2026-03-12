@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <h4 class="card-title">Category List</h4>
+        <a href="{% url 'add_category' %}" class="btn btn-primary btn-sm">
+          + Add Category
+        </a>
+      </div>
+
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead class="table-dark text-center">
+              <tr>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for i in data %}
+              <tr class="text-center">
+
+                <td>{{i.Category_Name}}</td>
+                <td>{{i.Description}}</td>
+                <td>
+                  <img src="{{i.Image.url}}" width="50px">
+                </td>
+                <td>
+                  <a href="{% url 'edit_category' c_id=i.id %}">
+                    <button>Edit</button>
+                  </a>
+
+                   <a href="{% url 'delete_category' cat_id=i.id %}">
+                    <button>Delete</button>
+                  </a>
+                </td>
+
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+        {% for i in messages %}
+            {% if i.tags == 'success'%}
+                <script>
+                    swal('{{i}}','','success')
+                </script>
+
+
+            {% elif i.tags == 'error'%}
+                <script>
+                    swal('{{i}}','','error')
+                </script>
+
+
+            {% elif i.tags == 'warning'%}
+                <script>
+                    swal('{{i}}','','warning')
+                </script>
+
+
+            {% elif i.tags == 'info'%}
+                <script>
+                    swal('{{i}}','','info')
+                 </script>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
+{% endblock %}

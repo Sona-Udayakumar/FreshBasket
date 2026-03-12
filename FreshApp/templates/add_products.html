@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h4>Add Product</h4>
+        </div>
+        <div class="card-body">
+
+            <form method="post" action="{% url 'save_products'%}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <!-- Category Name -->
+                <div class="mb-3">
+                    <label class="form-label">Category Name</label>
+                    <select class="form-select" name="category">
+                        <option value="">-- Select Category --</option>
+                        {% for d in categories %}
+                        <option >{{d.Category_Name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Product Name -->
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" class="form-control" name="product_name" placeholder="Enter product name">
+                </div>
+
+                <!-- Brand -->
+                <div class="mb-3">
+                    <label class="form-label">Brand</label>
+                    <input type="text" class="form-control" name="brand" placeholder="Enter brand name">
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" class="form-control" name="price" placeholder="Enter price">
+                </div>
+
+                <!-- Short Description -->
+                <div class="mb-3">
+                    <label class="form-label">Short Description</label>
+                    <textarea class="form-control" name="short_description" rows="2"></textarea>
+                </div>
+
+                <!-- Detailed Description -->
+                <div class="mb-3">
+                    <label class="form-label">Detailed Description</label>
+                    <textarea class="form-control" name="detailed_description" rows="4"></textarea>
+                </div>
+
+                <!-- Images -->
+                <div class="mb-3">
+                    <label class="form-label">Image 1</label>
+                    <input type="file" class="form-control" name="image1">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image 2</label>
+                    <input type="file" class="form-control" name="image2">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image 3</label>
+                    <input type="file" class="form-control" name="image3">
+                </div>
+
+                <!-- Submit -->
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+        {% for i in messages %}
+            {% if i.tags == 'success'%}
+                <script>
+                    swal('{{i}}','','success')
+                </script>
+
+
+            {% elif i.tags == 'error'%}
+                <script>
+                    swal('{{i}}','','error')
+                </script>
+
+
+            {% elif i.tags == 'warning'%}
+                <script>
+                    swal('{{i}}','','warning')
+                </script>
+
+
+            {% elif i.tags == 'info'%}
+                <script>
+                    swal('{{i}}','','info')
+                 </script>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
+{% endblock %}

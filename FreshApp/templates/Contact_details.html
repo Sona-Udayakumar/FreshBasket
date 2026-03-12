@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <h4 class="card-title">Contact details</h4>
+
+      </div>
+
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead class="table-dark text-center">
+              <tr>
+                <th>Name</th>
+                <th>Number</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{i.Name}}</td>
+                <td>{{i.Number}}</td>
+                <td>{{i.Email}}</td>
+                <td>{{i.Message}}</td>
+                <td>
+                    <a>
+                        <button>Edit</button>
+                    </a>
+                    <a>
+                        <button>Delete</button>
+                    </a>
+                </td>
+            </tr>
+
+
+            {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

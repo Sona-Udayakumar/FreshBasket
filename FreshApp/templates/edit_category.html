@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<div class="row">
+  <div class="col-md-6 offset-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Edit Add Category</h4>
+      </div>
+
+      <div class="card-body">
+        <form method="post" action="{% url 'update_category' cd_id=data1.id %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Category Name -->
+          <div class="mb-3">
+            <label class="form-label">Category Name</label>
+            <input
+              type="text"
+              value="{{data1.Category_Name}}"
+              name="category_name"
+              class="form-control"
+              placeholder="Enter category name"
+            />
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea
+              name="description"
+              class="form-control"
+              rows="4"
+              placeholder="Enter category description"
+
+            >{{data1.Description}}</textarea>
+          </div>
+
+          <!-- Image -->
+          <div class="mb-3">
+            <label class="form-label">Category Image</label>
+            <img src="{{data1.Image.url}}" width="50px">
+            <input
+              type="file"
+              name="image"
+              class="form-control"
+            />
+          </div>
+
+          <!-- Button -->
+          <div class="text-end">
+            <button type="submit" class="btn btn-primary">
+              Edit category
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

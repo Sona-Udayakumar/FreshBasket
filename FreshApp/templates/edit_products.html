@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h4>Edit Add Product</h4>
+        </div>
+        <div class="card-body">
+
+            <form method="post" action="{% url 'update_products' pd_id=data3.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <!-- Category Name -->
+                <div class="mb-3">
+                    <label class="form-label">Category Name</label>
+                    <select class="form-select" name="category">
+                        <option>{{data3.Cat_Name}}</option>
+                        {% for d in categories %}
+                        <option>{{d.Category_Name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Product Name -->
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" value="{{data3.Product_Name}}" class="form-control" name="product_name" placeholder="Enter product name">
+                </div>
+
+                <!-- Brand -->
+                <div class="mb-3">
+                    <label class="form-label">Brand</label>
+                    <input type="text" value="{{data3.Brand}}" class="form-control" name="brand" placeholder="Enter brand name">
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" value="{{data3.Price}}" class="form-control" name="price" placeholder="Enter price">
+                </div>
+
+                <!-- Short Description -->
+                <div class="mb-3">
+                    <label class="form-label">Short Description</label>
+                    <textarea class="form-control"  name="short_description" rows="2">{{data3.Short_Description}}</textarea>
+                </div>
+
+                <!-- Detailed Description -->
+                <div class="mb-3">
+                    <label class="form-label">Detailed Description</label>
+                    <textarea class="form-control" name="detailed_description" rows="4">{{data3.Detailed_Description}}</textarea>
+                </div>
+
+                <!-- Images -->
+                <div class="mb-3">
+                    <label class="form-label">Image 1</label>
+                  <img src="{{data3.Image1.url}}" width="50px">
+                    <input type="file" class="form-control" name="image1">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image 2</label>
+                   <img src="{{data3.Image2.url}}" width="50px">
+                    <input type="file" class="form-control" name="image2">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image 3</label>
+                   <img src="{{data3.Image3.url}}" width="50px">
+                    <input type="file" class="form-control" name="image3">
+                </div>
+
+                <!-- Submit -->
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Edit Product</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}
